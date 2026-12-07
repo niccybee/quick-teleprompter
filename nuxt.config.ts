@@ -1,6 +1,12 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-12-01',
   devtools: { enabled: true },
+  // Overridden at runtime by NUXT_PUBLIC_CF_BEACON_TOKEN. Empty skips the beacon.
+  runtimeConfig: {
+    public: {
+      cfBeaconToken: ''
+    }
+  },
   modules: ['@nuxt/ui', '@vite-pwa/nuxt', '@vueuse/nuxt'],
   css: ['~/assets/css/main.css'],
   nitro: {
